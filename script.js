@@ -71,7 +71,31 @@ const projects = {
     ],
     note:"For a strong SOC portfolio case study, record the investigation question, the relevant event IDs and timestamps, the fields examined, your findings, and the next action. Do not claim an event was malicious without supporting evidence."
   }
-};
+,
+
+  "email-security": {
+    number: "PRACTICAL EXERCISE",
+    category: "EMAIL SECURITY / PHISHING ANALYSIS",
+    title: "Email Security & Phishing Analysis",
+    lead: "A guided learning exercise exploring sender authentication, email-header clues, and URL reputation checks. This is documented as training, not production incident response.",
+    technologies: ["SPF", "DKIM", "DMARC", "VirusTotal", "URLhaus", "Email headers"],
+    details: [
+      {heading:"Objective",text:"Practise examining email authentication results, comparing sender domains, reviewing message-header fields, and checking suspicious URLs using public analysis services."},
+      {heading:"What I practised",bullets:["Reviewed the purpose of SPF, DKIM, and DMARC and how DMARC evaluates authentication and domain alignment.","Examined email-header fields including From, Return-Path, and Received.","Used VirusTotal to review a training URL report and considered the limits of reputation results.","Looked up URLhaus as an additional URL-threat intelligence source.","Recorded suspicious indicators and practised separating observations from conclusions."]},
+      {heading:"Observed training result",text:"The VirusTotal report shared during the exercise showed 0/93 detections at the time of the check and the tested URL returned HTTP 404. A zero-detection result does not prove a URL is safe, and a 404 response only describes the response observed during that check."},
+      {heading:"Authentication exercise",text:"In the PEI-001 Step 6 scenario, SPF and DKIM passed but DMARC failed because neither authenticated domain aligned with the visible From domain. The key learning point was that authentication passing on its own does not guarantee DMARC alignment."},
+      {heading:"Knowledge check",text:"The SPF/DKIM/DMARC quiz score was 1 out of 3. SPF was answered correctly; the DKIM and DMARC questions need revision. This is a learning checkpoint, not a certification result."},
+      {heading:"Progress & next steps",text:"The practical exercise was estimated at about 50% complete at the end of this session. Remaining work includes completing the final PDF report and adding the supporting documentation to GitHub. No URLhaus verdict or additional scan result is claimed here."},
+      {heading:"Skills practised",bullets:["Email authentication concepts and domain alignment.","Reading message headers and identifying useful fields.","Basic URL reputation research and threat-intelligence lookup.","Evidence-based reporting with appropriate limitations."]}
+    ],
+    evidence: [
+      {title:"Practical notes",description:"Add the completed PEI-001 notes and final PDF when ready.",type:"placeholder"},
+      {title:"Redacted header sample",description:"Add a sanitised training header showing From, Return-Path, and Received.",type:"placeholder"},
+      {title:"URL analysis record",description:"Add the VirusTotal and URLhaus links or screenshots after reviewing for sensitive data.",type:"placeholder"},
+      {title:"Final report",description:"Publish the completed exercise report after the remaining work is finished.",type:"placeholder"}
+    ],
+    note:"Training exercise only. Reputation scores, authentication results, and individual headers must be interpreted in context. Do not treat a clean scanner result as proof of safety or publish private message content, tokens, or personal data."
+  },};
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
